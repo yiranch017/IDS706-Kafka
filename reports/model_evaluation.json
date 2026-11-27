@@ -1,0 +1,57 @@
+{
+  "scope": "Accelerated offline simulation of the actual generator, window processor, and model; excludes Kafka, PostgreSQL, dashboard, and wall-clock uptime.",
+  "parameters": {
+    "window_seconds": 10,
+    "warmup_windows": 12,
+    "alpha": 0.15,
+    "threshold_sigma": 3.5,
+    "minimum_log_margin": 0.25
+  },
+  "results": [
+    {
+      "seed": 7,
+      "simulated_seconds": 1200,
+      "events": 12000,
+      "scored_windows": 321,
+      "true_positive": 22,
+      "false_positive": 0,
+      "false_negative": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "model_mae_all_ms": 48.299,
+      "naive_mae_all_ms": 36.187,
+      "model_mae_normal_ms": 9.378,
+      "naive_mae_normal_ms": 24.483
+    },
+    {
+      "seed": 42,
+      "simulated_seconds": 1200,
+      "events": 12000,
+      "scored_windows": 321,
+      "true_positive": 22,
+      "false_positive": 0,
+      "false_negative": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "model_mae_all_ms": 49.069,
+      "naive_mae_all_ms": 35.264,
+      "model_mae_normal_ms": 8.855,
+      "naive_mae_normal_ms": 23.906
+    },
+    {
+      "seed": 2026,
+      "simulated_seconds": 1200,
+      "events": 12000,
+      "scored_windows": 321,
+      "true_positive": 22,
+      "false_positive": 0,
+      "false_negative": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "model_mae_all_ms": 48.604,
+      "naive_mae_all_ms": 35.264,
+      "model_mae_normal_ms": 9.07,
+      "naive_mae_normal_ms": 23.926
+    }
+  ]
+}

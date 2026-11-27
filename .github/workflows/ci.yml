@@ -1,0 +1,36 @@
+name: AppPulse checks
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - run: python -m scripts.evaluate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-evaluation
+          path: reports/model_evaluation.json
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set temporary CI configuration
+        run: python -c 'import pathlib,secrets; pathlib.Path(".env").write_text("POSTGRES_PASSWORD=" + secrets.token_hex(24) + "\n")'
+      - run: docker compose up --build -d --wait
+      - name: Verify continuous streaming for at least five minutes
+        run: docker compose exec -T dashboard python -m scripts.verify_live --seconds 310
+      - name: Verify consumer recovery and continued processing
+        run: |
+          docker compose restart storage analytics
+          docker compose exec -T dashboard python -m scripts.verify_restart
+      - name: Logs
+        if: always()
+        run: docker compose logs --tail=100
+      - name: Stop services
+        if: always()
+        run: docker compose down
