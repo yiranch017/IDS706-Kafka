@@ -17,7 +17,9 @@ st.sidebar.caption("Events refresh every 3 seconds. Model results use completed 
 
 
 def frame(conn, query, params=()):
-    return pd.DataFrame(conn.execute(query, params).fetchall())
+    # UUID run identifiers filter the SQL query but are not chart variables.
+    # Exclude them before Altair serializes datasets to JSON.
+    return pd.DataFrame(conn.execute(query, params).fetchall()).drop(columns=["run_id"], errors="ignore")
 
 
 @st.fragment(run_every="3s")

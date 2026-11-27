@@ -132,13 +132,14 @@ With the services running:
 
 ```bash
 docker compose exec -T dashboard python -m scripts.verify_live --seconds 310
+docker compose exec -T dashboard python -m scripts.verify_dashboard
 docker compose restart storage analytics
 docker compose exec -T dashboard python -m scripts.verify_restart
 ```
 
 The live check requires at least five minutes of continued database growth, fresh events, a source-to-database 95th-percentile latency below five seconds, completed model results, a synthetic incident alert, and safe duplicate redelivery. Run it during a fresh producer run so the first incident occurs within the observation period. The recovery check confirms that both consumers continue making progress after restarting. The dashboard should also be observed in a browser to confirm that charts refresh without manual reload.
 
-GitHub Actions contains separate core-test and Docker integration jobs. The integration job runs the five-minute acceptance check and the consumer recovery check.
+GitHub Actions contains separate core-test and Docker integration jobs. The integration job runs the five-minute acceptance check, renders the dashboard against the live database with Streamlit AppTest, exercises its platform filter, and checks consumer recovery. AppTest validates the application output; it does not replace a visual browser inspection or verify timed refresh in a browser session.
 
 **Verification status:** Ten core tests and the three offline simulation trials passed. Docker Compose configuration validation passed. The live container acceptance check, browser rendering, consumer restart integration check, and public deployment have not yet been verified in this environment because Docker engine access is unavailable. The presence of a CI workflow does not indicate that it has run on GitHub.
 

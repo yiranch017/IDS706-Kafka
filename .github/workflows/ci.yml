@@ -24,6 +24,8 @@ jobs:
       - run: docker compose up --build -d --wait
       - name: Verify continuous streaming for at least five minutes
         run: docker compose exec -T dashboard python -m scripts.verify_live --seconds 310
+      - name: Render dashboard and exercise platform filters
+        run: docker compose exec -T dashboard python -m scripts.verify_dashboard
       - name: Verify consumer recovery and continued processing
         run: |
           docker compose restart storage analytics
