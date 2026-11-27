@@ -2,6 +2,8 @@
 
 **Public dashboard:** Deployment pending.
 
+[![AppPulse checks](https://github.com/yiranch017/IDS706-Kafka/actions/workflows/ci.yml/badge.svg)](https://github.com/yiranch017/IDS706-Kafka/actions/workflows/ci.yml)
+
 AppPulse monitors activity and performance on a fictional app across web, iOS, and Android. I built the project around a practical product question: can a team recognize a platform slowdown while users are experiencing it? The pipeline streams synthetic app requests through Apache Kafka, stores the events in PostgreSQL, and presents activity, response times, and model-based alerts in Streamlit.
 
 The data are simulated. Incident labels describe deliberately generated slowdowns and are used only to evaluate the detector.
@@ -141,7 +143,9 @@ The live check requires at least five minutes of continued database growth, fres
 
 GitHub Actions contains separate core-test and Docker integration jobs. The integration job runs the five-minute acceptance check, renders the dashboard against the live database with Streamlit AppTest, exercises its platform filter, and checks consumer recovery. AppTest validates the application output; it does not replace a visual browser inspection or verify timed refresh in a browser session.
 
-**Verification status:** Ten core tests and the three offline simulation trials passed. Docker Compose configuration validation passed. The live container acceptance check, browser rendering, consumer restart integration check, and public deployment have not yet been verified in this environment because Docker engine access is unavailable. The presence of a CI workflow does not indicate that it has run on GitHub.
+**Verification status:** Both jobs passed in the [GitHub Actions verification run](https://github.com/yiranch017/IDS706-Kafka/actions/runs/46074051483) for commit `ecae3a6`. Ten core tests and all three offline simulation trials passed. The real Kafka/PostgreSQL stack ran continuously for 310 seconds, added 3,090 rows, and recorded a 95th-percentile source-to-database latency of 0.008129 seconds. It produced 96 completed windows, including 60 scored windows and five alerts. Duplicate redelivery, dashboard rendering, platform filters, and consumer recovery all passed. Detailed evidence is stored in [reports/live_verification.json](reports/live_verification.json).
+
+A visual browser inspection, browser-session timed refresh check, and public deployment remain pending. The measured latency describes ingestion in the GitHub runner; it does not measure a public browser's display latency.
 
 ## Deployment
 

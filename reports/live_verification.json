@@ -1,0 +1,25 @@
+{
+  "commit_sha": "ecae3a66a8f35d444302f04a80a4a16e9434461e",
+  "workflow_run_url": "https://github.com/yiranch017/IDS706-Kafka/actions/runs/46074051483",
+  "core_tests": 10,
+  "acceptance": {
+    "status": "passed",
+    "wall_seconds": 310,
+    "new_rows": 3090,
+    "p95_source_to_database_seconds": 0.008129,
+    "metrics": {
+      "windows": 96,
+      "scored": 60,
+      "alerts": 5
+    },
+    "duplicate_redelivery": "passed",
+    "scope": "Live Kafka and PostgreSQL; dashboard rendering must also be checked in a browser."
+  },
+  "dashboard_render_and_filters": true,
+  "consumer_restart": "Consumer restart passed: events/windows/processed (3225, 96, 3225) -> (3524, 105, 3524)",
+  "limitations": [
+    "AppTest checks rendered app output; timed refresh and appearance still need a browser check.",
+    "Public deployment is pending."
+  ]
+}
+
