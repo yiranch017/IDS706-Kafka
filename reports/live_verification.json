@@ -1,12 +1,12 @@
 {
-  "commit_sha": "ecae3a66a8f35d444302f04a80a4a16e9434461e",
-  "workflow_run_url": "https://github.com/yiranch017/IDS706-Kafka/actions/runs/46074051483",
+  "commit_sha": "04a4e1307b20fbb229c1586a0780eb30c416165d",
+  "workflow_run_url": "https://github.com/yiranch017/IDS706-Kafka/actions/runs/46176107935",
   "core_tests": 10,
   "acceptance": {
     "status": "passed",
     "wall_seconds": 310,
     "new_rows": 3090,
-    "p95_source_to_database_seconds": 0.008129,
+    "p95_source_to_database_seconds": 0.0083794,
     "metrics": {
       "windows": 96,
       "scored": 60,
@@ -16,10 +16,10 @@
     "scope": "Live Kafka and PostgreSQL; dashboard rendering must also be checked in a browser."
   },
   "dashboard_render_and_filters": true,
-  "consumer_restart": "Consumer restart passed: events/windows/processed (3225, 96, 3225) -> (3524, 105, 3524)",
+  "consumer_restart": "Consumer restart passed: events/windows/processed (3239, 96, 3232) -> (3538, 105, 3538)",
   "limitations": [
-    "AppTest checks rendered app output; timed refresh and appearance still need a browser check.",
-    "Public deployment is pending."
+    "AppTest checks rendered app output; the public dashboard's appearance and automatic count updates were separately confirmed by the project author in a browser.",
+    "Ingestion latency was measured in GitHub Actions and does not measure public browser display latency."
   ]
 }
 

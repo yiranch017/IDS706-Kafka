@@ -6,5 +6,12 @@
   "dashboard_http_status": 200,
   "streamlit_html_present": true,
   "verification_run": "https://github.com/yiranch017/IDS706-Kafka/actions/runs/46176505142",
-  "scope": "Public HTTP health and HTML only; browser rendering and timed refresh require visual verification."
+  "scope": "Automated public HTTP health and HTML check, supplemented by manual browser confirmation.",
+  "manual_browser_check": {
+    "date": "2026-11-28",
+    "method": "Project author opened the public endpoint and reported charts and changing event counts after observing for approximately ten seconds.",
+    "charts_visible": true,
+    "automatic_event_count_updates": true,
+    "screenshot_recorded": false
+  }
 }
