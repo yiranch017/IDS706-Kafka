@@ -58,8 +58,8 @@ write_files:
           git clone https://github.com/yiranch017/IDS706-Kafka.git /opt/apppulse
       fi
       cd /opt/apppulse
-      # This revision passed the live Kafka, database, and dashboard checks.
-      git checkout 3b80ee6a0d7311b6b5a76e045870446ec1bda8c6
+      # This revision builds the shared application image once.
+      git checkout 04a4e1307b20fbb229c1586a0780eb30c416165d
       python3 - <<'PY'
       import os
       import secrets
