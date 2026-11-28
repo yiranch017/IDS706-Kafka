@@ -1,0 +1,82 @@
+#cloud-config
+package_update: true
+packages:
+  - docker.io
+  - docker-compose-v2
+  - git
+  - nginx
+write_files:
+  - path: /etc/nginx/sites-available/default
+    owner: root:root
+    permissions: '0644'
+    content: |
+      server {
+          listen 80 default_server;
+          listen [::]:80 default_server;
+          server_name _;
+          location / {
+              proxy_pass http://127.0.0.1:8501;
+              proxy_http_version 1.1;
+              proxy_set_header Host $host;
+              proxy_set_header X-Real-IP $remote_addr;
+              proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+              proxy_set_header X-Forwarded-Proto $scheme;
+              proxy_set_header Upgrade $http_upgrade;
+              proxy_set_header Connection "upgrade";
+              proxy_read_timeout 86400;
+              proxy_buffering off;
+          }
+      }
+  - path: /etc/systemd/system/apppulse.service
+    owner: root:root
+    permissions: '0644'
+    content: |
+      [Unit]
+      Description=AppPulse Kafka pipeline
+      Requires=docker.service
+      After=docker.service network-online.target
+      Wants=network-online.target
+
+      [Service]
+      Type=oneshot
+      RemainAfterExit=yes
+      WorkingDirectory=/opt/apppulse
+      ExecStart=/usr/bin/docker compose up --build -d --wait
+      ExecStop=/usr/bin/docker compose stop
+      TimeoutStartSec=1800
+      TimeoutStopSec=120
+
+      [Install]
+      WantedBy=multi-user.target
+  - path: /usr/local/sbin/apppulse-bootstrap
+    owner: root:root
+    permissions: '0700'
+    content: |
+      #!/bin/bash
+      set -euo pipefail
+      if [ ! -d /opt/apppulse/.git ]; then
+          git clone https://github.com/yiranch017/IDS706-Kafka.git /opt/apppulse
+      fi
+      cd /opt/apppulse
+      # This revision passed the live Kafka, database, and dashboard checks.
+      git checkout 3b80ee6a0d7311b6b5a76e045870446ec1bda8c6
+      python3 - <<'PY'
+      import os
+      import secrets
+      from pathlib import Path
+      path = Path('/opt/apppulse/.env')
+      if not path.exists():
+          descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+          with os.fdopen(descriptor, 'w') as stream:
+              stream.write('POSTGRES_PASSWORD=' + secrets.token_hex(24) + '\n')
+              stream.write('SEED=42\nEVENT_INTERVAL=0.1\nDASHBOARD_BIND=127.0.0.1\n')
+      PY
+      systemctl enable --now docker
+      nginx -t
+      systemctl enable nginx
+      systemctl restart nginx
+      systemctl daemon-reload
+      systemctl enable --now apppulse.service
+runcmd:
+  - /usr/local/sbin/apppulse-bootstrap
+final_message: "AppPulse provisioning finished after $UPTIME seconds. Check systemctl status apppulse and cloud-init status before using the dashboard."
