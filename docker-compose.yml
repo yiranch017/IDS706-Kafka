@@ -1,7 +1,6 @@
 name: apppulse
 
 x-app: &app
-  build: .
   image: apppulse:local
   restart: unless-stopped
   environment: &app-env
@@ -72,6 +71,7 @@ services:
 
   producer:
     <<: *app
+    build: .
     command: [python, -m, apppulse.producer]
     environment:
       <<: *app-env
