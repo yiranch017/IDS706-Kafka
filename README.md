@@ -1,6 +1,6 @@
 # AppPulse: Live App Activity and Slowdown Detection
 
-**Public dashboard:** Deployment pending.
+**Public dashboard:** [AppPulse on Azure](http://apppulse-kafka-yiran.westus2.cloudapp.azure.com/).
 
 [![AppPulse checks](https://github.com/yiranch017/IDS706-Kafka/actions/workflows/ci.yml/badge.svg)](https://github.com/yiranch017/IDS706-Kafka/actions/workflows/ci.yml)
 
@@ -145,13 +145,17 @@ GitHub Actions contains separate core-test and Docker integration jobs. The inte
 
 **Verification status:** Both jobs passed in the [GitHub Actions verification run](https://github.com/yiranch017/IDS706-Kafka/actions/runs/46074051483) for commit `ecae3a6`. Ten core tests and all three offline simulation trials passed. The real Kafka/PostgreSQL stack ran continuously for 310 seconds, added 3,090 rows, and recorded a 95th-percentile source-to-database latency of 0.008129 seconds. It produced 96 completed windows, including 60 scored windows and five alerts. Duplicate redelivery, dashboard rendering, platform filters, and consumer recovery all passed. Detailed evidence is stored in [reports/live_verification.json](reports/live_verification.json).
 
-A visual browser inspection, browser-session timed refresh check, and public deployment remain pending. The measured latency describes ingestion in the GitHub runner; it does not measure a public browser's display latency.
+The [public deployment check](https://github.com/yiranch017/IDS706-Kafka/actions/runs/46176505142) passed on November 28, 2026 at 18:33 UTC. The Azure endpoint returned HTTP 200, its Streamlit health response was `ok`, and its root page returned Streamlit HTML. Results are recorded in [reports/public_verification.json](reports/public_verification.json).
+
+A visual browser inspection and browser-session timed refresh check remain pending. The measured ingestion latency describes the GitHub runner; it does not measure a public browser's display latency. The public check verifies HTTP health and HTML only.
 
 ## Deployment
 
-A public URL must be added at the top of this README after deployment. The full pipeline needs a running backend: Kafka, PostgreSQL, the producer, and both consumers. Hosting the Streamlit file alone does not keep these services running.
+I provisioned an Ubuntu Server 24.04 VM in Azure West US 2 using the Standard B2als v2 size (two virtual CPUs and 4 GiB RAM). The VM runs the complete Compose pipeline: Kafka, PostgreSQL, the producer, both consumers, and Streamlit. Nginx forwards public HTTP port 80 to Streamlit on the VM's loopback interface. Kafka, PostgreSQL, and SSH have no public inbound ports.
 
-The Compose setup can be deployed to a Docker-capable host. A reverse proxy can provide HTTPS access to the dashboard while Kafka and PostgreSQL remain private. Deployment credentials belong in environment configuration or the hosting platform's secret manager. The current repository does not include a public endpoint or assume access to a course-provided server.
+The endpoint serves synthetic demonstration data over HTTP. It has no account sign-in or personal information. The database password is generated privately on the VM and excluded from version control. The systemd service starts the stack after a reboot, and named volumes preserve application state. The application image is built once and shared by its four services to avoid competing exports to the same image tag.
+
+The provisioning configuration and operational checks are documented in [deploy/README.md](deploy/README.md). I keep the VM running during grading. VM compute, disk, and public IP charges consume Azure student credit; resources can be removed after grading when they are no longer needed.
 
 ## Project files
 
@@ -169,6 +173,8 @@ The Compose setup can be deployed to a Docker-capable host. A reverse proxy can 
 | `tests/` | Core behavior tests |
 | `docker-compose.yml` | Complete service setup |
 | `.github/workflows/ci.yml` | Core and integration checks |
+| `.github/workflows/public-deployment.yml` | Public endpoint health and HTML check |
+| `deploy/` | Azure provisioning and operations |
 
 ## References
 

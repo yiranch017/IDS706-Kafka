@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-11-28T18:33:34.664620+00:00",
+  "url": "http://apppulse-kafka-yiran.westus2.cloudapp.azure.com/",
+  "health_status": 200,
+  "health_body": "ok",
+  "dashboard_http_status": 200,
+  "streamlit_html_present": true,
+  "verification_run": "https://github.com/yiranch017/IDS706-Kafka/actions/runs/46176505142",
+  "scope": "Public HTTP health and HTML only; browser rendering and timed refresh require visual verification."
+}
